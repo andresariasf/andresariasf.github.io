@@ -59,6 +59,7 @@ Y, obviamente, considerar cualquier requisito fiscal relacionado con la numeraci
 ![Series numéricas en Business Central](/assets/img/posts/Cierre-Anual-BC/Cierre-Anual-Business-Central.png)
 _La serie permite manejar los correlativos._
 
+TEST
 ---
 
 ## 2. Crear el nuevo ejercicio
