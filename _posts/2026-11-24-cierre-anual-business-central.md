@@ -56,10 +56,8 @@ Mi recomendación es revisar especialmente las series utilizadas para:
 
 Y, obviamente, considerar cualquier requisito fiscal relacionado con la numeración de documentos en cada localización.
 
-
-![Series numéricas en Business Central](/assets/img/posts/Cierre-Anual-BC/Cierre-Anual-Business-Central.png)
+![Series numéricas en Business Central] (/assets/img/posts/Cierre-Anual-BC/Cierre-Anual-Business-Central.png)
 _La serie permite manejar los correlativos._
-
 
 ---
 
@@ -84,6 +82,10 @@ Aunque habitualmente tendremos 12 periodos mensuales, Business Central permite t
 {: .prompt-tip }
 
 De hecho, tener preparado el siguiente ejercicio forma parte de una buena preparación del cierre.
+
+![Periodos contables en Business Central] (/assets/img/posts/Cierre-Anual-BC/periodo-contable-BC.png)
+_La serie permite manejar los correlativos._
+
 
 ---
 
