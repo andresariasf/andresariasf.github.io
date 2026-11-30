@@ -56,8 +56,9 @@ Mi recomendación es revisar especialmente las series utilizadas para:
 
 Y, obviamente, considerar cualquier requisito fiscal relacionado con la numeración de documentos en cada localización.
 
-/assets/img/posts/Cierre-Anual-BC/Cierre-Anual-Business-Central.png
-_La serie permite manejar los correlativos.._
+
+![Series numéricas en Business Central](/assets/img/posts/Cierre-Anual-BC/Cierre-Anual-Business-Central.png)
+_La serie permite manejar los correlativos._
 
 
 ---
