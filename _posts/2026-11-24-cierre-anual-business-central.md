@@ -59,7 +59,6 @@ Y, obviamente, considerar cualquier requisito fiscal relacionado con la numeraci
 ![Series numéricas en Business Central](/assets/img/posts/Cierre-Anual-BC/Cierre-Anual-Business-Central.png)
 _Las series numéricas permiten gestionar los correlativos de los documentos y definir su continuidad al iniciar un nuevo ejercicio._
 
-TEST
 ---
 
 ## 2. Crear el nuevo ejercicio
