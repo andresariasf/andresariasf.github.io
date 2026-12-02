@@ -74,7 +74,6 @@ Revisaremos:
 - Fecha inicial.
 - Número de periodos.
 - Duración de los periodos.
-- Fecha de comienzo del ejercicio.
 
 Aunque habitualmente tendremos 12 periodos mensuales, Business Central permite trabajar con otras estructuras fiscales.
 
