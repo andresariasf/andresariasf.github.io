@@ -57,7 +57,7 @@ Mi recomendación es revisar especialmente las series utilizadas para:
 Y, obviamente, considerar cualquier requisito fiscal relacionado con la numeración de documentos en cada localización.
 
 ![Series numéricas en Business Central](/assets/img/posts/Cierre-Anual-BC/Cierre-Anual-Business-Central.png)
-_La serie permite manejar los correlativos._
+_Las series numéricas permiten gestionar los correlativos de los documentos y definir su continuidad al iniciar un nuevo ejercicio._
 
 TEST
 ---
@@ -85,7 +85,7 @@ Aunque habitualmente tendremos 12 periodos mensuales, Business Central permite t
 De hecho, tener preparado el siguiente ejercicio forma parte de una buena preparación del cierre.
 
 ![Periodos contables en Business Central](/assets/img/posts/Cierre-Anual-BC/periodo-contable-BC.png)
-_La serie permite manejar los correlativos._
+_Los periodos contables permiten definir el ejercicio fiscal y sus periodos, por lo que antes de iniciar un nuevo año debemos asegurarnos de que el nuevo ejercicio esté creado._
 
 ---
 
@@ -103,6 +103,9 @@ Por tanto, debemos considerar:
 - Cuándo cerramos definitivamente el periodo de inventario.
 
 Especialmente en empresas con un volumen importante de operaciones de almacén, deberíamos coordinar esta fecha con compras, ventas, transferencias y producción.
+
+![Periodos de inventario en Business Central](/assets/img/posts/Cierre-Anual-BC/periodo-inventario-BC.png)
+_El cierre de los periodos de inventario evita registrar nuevos movimientos de productos en periodos ya finalizados, reforzando el control sobre la valoración del inventario._
 
 ---
 
@@ -123,6 +126,10 @@ Esto nos permite, por ejemplo, que a partir del 1 de enero los usuarios registre
 {: .prompt-warning }
 
 Por eso **Cerrar año** y **bloquear el registro** son dos conceptos que no debemos confundir.
+
+![Configuración Contabilidad en Business Central](/assets/img/posts/Cierre-Anual-BC/configuracion-contabilidad.png)
+_La Configuración de contabilidad permite definir las fechas de registro permitidas, un control clave para evitar contabilizaciones en periodos que ya han sido cerrados._
+
 
 ---
 
@@ -179,40 +186,7 @@ La idea es sencilla: antes de cerrar, debemos conseguir que los submódulos y la
 
 ---
 
-## 7. Revisar Direct Posting y las cuentas de control
-
-Este es un punto que incorporaría expresamente al checklist.
-
-Debemos revisar las **cuentas de control** asociadas a procesos como:
-
-- Clientes.
-- Proveedores.
-- Bancos.
-- Inventario.
-- Activos fijos.
-
-En la medida de lo posible, deberíamos evitar contabilizaciones manuales directas sobre cuentas que deberían alimentarse mediante un submódulo.
-
-¿Por qué?
-
-Podemos terminar teniendo algo así:
-
-```text
-Saldo clientes              100.000
-Cuenta contable clientes    105.000
-                            -------
-Diferencia                    5.000
-```
-
-Y entonces empieza el entretenido trabajo de descubrir de dónde vienen esos 5.000.
-
-Por eso merece la pena revisar la configuración de **Direct Posting** y comprobar que las cuentas de control se utilizan de acuerdo con el diseño contable definido para la empresa.
-
-No esperaría al 31 de diciembre para hacer esta validación.
-
----
-
-## 8. Conciliaciones bancarias
+## 7. Conciliaciones bancarias
 
 Cada banco debería estar conciliado contra su correspondiente extracto.
 
@@ -234,7 +208,7 @@ Si no coinciden, debemos poder explicar la diferencia.
 
 ---
 
-## 9. Inventario: uno de los puntos más críticos
+## 8. Inventario: uno de los puntos más críticos
 
 Si nuestra empresa trabaja con inventario, aquí debemos detenernos un poco más.
 
@@ -285,7 +259,7 @@ El orden es importante. No queremos reconciliar el inventario para modificar sus
 
 ---
 
-## 10. Si tenemos producción, todavía no hemos terminado
+## 9. Si tenemos producción, todavía no hemos terminado
 
 Si utilizamos Manufacturing, revisaría además:
 
@@ -306,7 +280,7 @@ Por ello, finalizaría primero los movimientos operativos que correspondan y des
 
 ---
 
-## 11. Ejecutar la depreciación de activos fijos
+## 10. Ejecutar la depreciación de activos fijos
 
 Este era otro punto de mi checklist original.
 
@@ -322,9 +296,12 @@ Si utilizamos **Activos fijos**, debemos revisar:
 
 Después ejecutaremos **Calcular amortización** hasta la fecha final correspondiente y registraremos los movimientos generados.
 
+![Calcuar depreciacion en Business Central](/assets/img/posts/Cierre-Anual-BC/calcular-amortizacion.png)
+_El cálculo de depreciación permite determinar la depreciación de los activos fijos correspondiente al periodo._
+
 ---
 
-## 12. Ajustar tipos de cambio
+## 11. Ajustar tipos de cambio
 
 Otro proceso que dependerá de nuestra empresa.
 
@@ -338,9 +315,12 @@ Después podremos ejecutar **Ajustar tipos de cambio**, prestando especial atenc
 
 Antes de registrar el ajuste conviene comprobar la fecha, los tipos de cambio utilizados y las cuentas configuradas para las pérdidas y ganancias por diferencias de cambio.
 
+![Ajustar Tipo de Cambio en Business Central](/assets/img/posts/Cierre-Anual-BC/Ajustar-tipo-cambio.png)
+_El ajuste de tipos de cambio permite actualizar el valor en moneda local de los saldos pendientes en moneda extranjera y reconocer las diferencias de cambio correspondientes al cierre del periodo._
+
 ---
 
-## 13. Provisiones, periodificaciones y otros ajustes
+## 12. Provisiones, periodificaciones y otros ajustes
 
 No todo llegará a través de una factura.
 
@@ -359,29 +339,8 @@ El objetivo es que los ingresos y gastos queden reconocidos en el ejercicio que 
 
 ---
 
-## 14. Revisar dimensiones
 
-Este es un punto que añadiría expresamente a mi checklist actual.
-
-Quizás nuestro Balance y Estado de Resultados sean correctos, pero ¿qué ocurre con nuestro análisis?
-
-Revisaría las dimensiones importantes para la empresa, por ejemplo:
-
-- Departamento.
-- Centro de coste.
-- Proyecto.
-- Sucursal.
-- Oficina.
-- País.
-- Línea de negocio.
-
-Especialmente buscaría movimientos **sin dimensión, con dimensiones incorrectas o con combinaciones no esperadas**.
-
-En mi experiencia, descubrir esto después de presentar los informes de gestión es bastante peor que detectarlo durante el cierre.
-
----
-
-## 15. Ejecutar los informes antes de cerrar
+## 13. Ejecutar los informes antes de cerrar
 
 Antes de utilizar **Cerrar año**, guardaría una fotografía financiera de cómo estamos llegando al cierre.
 
@@ -412,7 +371,7 @@ No es suficiente con que el balance cuadre. Los submódulos deben explicar el sa
 
 ---
 
-## 16. Antes de cerrar: ¿por qué no probarlo en Sandbox?
+## 14. Antes de cerrar: ¿por qué no probarlo en Sandbox?
 
 Esta es una recomendación que considero especialmente útil.
 
@@ -440,7 +399,7 @@ Esto nos permite comprobar:
 
 ---
 
-## 17. Ahora sí: cerrar el ejercicio
+## 15. Ahora sí: cerrar el ejercicio
 
 Una vez conciliados y aprobados nuestros números podemos ejecutar:
 
@@ -457,7 +416,7 @@ Cerrar el ejercicio tampoco significa que automáticamente hayamos bloqueado tod
 
 ---
 
-## 18. Asiento de regularización: Close Income Statement
+## 16. Asiento de regularización: Close Income Statement
 
 Este era otro de los procesos incluidos en mi lista original.
 
@@ -493,9 +452,12 @@ No registraría el diario sin validar previamente:
 - Fecha.
 - Número de documento.
 
+![Cierre Estado de Resultados en Business Central](/assets/img/posts/Cierre-Anual-BC/cierre-estado-resultados.png)
+_El cierre del estado de resultados permite transferir los saldos de las cuentas de ingresos y gastos al resultado del ejercicio, dejando estas cuentas preparadas para iniciar el nuevo periodo contable._
+
 ---
 
-## 19. ¿Qué ocurre si Auditoría solicita un ajuste?
+## 17. ¿Qué ocurre si Auditoría solicita un ajuste?
 
 Puede ocurrir que Auditoría solicite un ajuste correspondiente al ejercicio anterior cuando ya hemos ejecutado **Cerrar año**.
 
@@ -509,53 +471,6 @@ Por tanto:
 {: .prompt-info }
 
 Una vez terminados los ajustes de auditoría, sí recomendaría restringir definitivamente las fechas permitidas de registro.
-
----
-
-## Mi checklist final de cierre anual
-
-Después de unir mi lista original con estas recomendaciones, este sería actualmente mi checklist.
-
-### Preparar el nuevo año
-
-- [ ] Revisar **Series numéricas**.
-- [ ] Crear el nuevo **Ejercicio contable**.
-- [ ] Revisar **Periodos inventario**.
-- [ ] Revisar **Fechas permitidas de registro**.
-- [ ] Actualizar **Listas de precios**.
-- [ ] Revisar configuraciones con vigencia por fecha.
-
-### Preparar el cierre
-
-- [ ] Registrar documentos pendientes.
-- [ ] Conciliar clientes.
-- [ ] Conciliar proveedores.
-- [ ] Conciliar bancos.
-- [ ] Revisar cuentas de control y **Direct Posting**.
-- [ ] Realizar inventario físico.
-- [ ] Revisar inventario negativo.
-- [ ] Revisar órdenes de producción y WIP.
-- [ ] Ejecutar **Adjust Cost - Item Entries**.
-- [ ] Ejecutar **Post Inventory Cost to G/L**.
-- [ ] Conciliar Inventory vs G/L.
-- [ ] Calcular depreciaciones.
-- [ ] Ajustar tipos de cambio.
-- [ ] Registrar provisiones y periodificaciones.
-- [ ] Revisar dimensiones.
-- [ ] Generar y revisar los informes financieros.
-
-### Ejecutar el cierre
-
-- [ ] Realizar una prueba en **Sandbox**, cuando aplique.
-- [ ] Obtener la aprobación financiera.
-- [ ] Ejecutar **Cerrar año**.
-- [ ] Ejecutar **Close Income Statement**.
-- [ ] Revisar el diario generado.
-- [ ] Registrar el asiento.
-- [ ] Registrar posibles ajustes de auditoría.
-- [ ] Reejecutar el cierre de resultados si hubo ajustes.
-- [ ] Restringir definitivamente las fechas de registro.
-- [ ] Archivar los informes utilizados para validar el cierre.
 
 ---
 
